@@ -201,3 +201,83 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
   .s-dock .s-btn { flex: 1; min-height: 48px; font-size: .88rem; padding: 0 .9em; white-space: nowrap; }
   .s-dock .s-btn:first-child { flex: 1.7; }
 }
+
+/* === ny-decor: Новый год (гирлянда, шары, ветки-водяные знаки) === */
+:root { --ny-pine: #224a3a; --ny-pine-2: #2d5a47; --ny-gold: #c79a4e; --ny-gold-soft: #efd79c; --ny-red: #c8553d; }
+main, .s-foot { position: relative; z-index: 1; }
+.ny-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* фоновые ветки-водяные знаки (fixed, за контентом) */
+.ny-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; color: #2c5a47; }
+.ny-bg__w { position: absolute; height: auto; opacity: .055; }
+.ny-bg__w--1 { width: 460px; top: 9vh; right: -170px; transform: rotate(158deg); }
+.ny-bg__w--2 { width: 420px; top: 36vh; left: -170px; transform: rotate(-20deg); }
+.ny-bg__w--3 { width: 500px; top: 60vh; right: -200px; transform: rotate(200deg); }
+.ny-bg__w--4 { width: 440px; bottom: -80px; left: -150px; transform: rotate(-30deg); }
+.ny-bg__w--5 { width: 360px; top: 4vh; left: -120px; transform: rotate(26deg); opacity: .045; }
+.ny-bg__w--6 { width: 400px; bottom: -70px; right: -130px; transform: rotate(152deg); opacity: .05; }
+
+/* гирлянда в первом экране */
+.s-hero__text { position: relative; z-index: 1; }
+.s-hero__widget { z-index: 1; }
+.ny-hero { position: absolute; top: 0; left: calc(50% - 50vw); width: 100vw; height: 150px; overflow: hidden; pointer-events: none; z-index: 0; }
+.ny-garland { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; }
+.ny-garland--m { display: none; }
+.ny-edge { position: absolute; top: 0; width: 48px; }
+.ny-edge--l { left: 0; }
+.ny-edge--r { right: 0; width: 54px; }
+.ny-edge svg { display: block; width: 100%; height: auto; }
+
+/* ветки-водяные знаки в секциях */
+.s-section { position: relative; isolation: isolate; }
+.ny-layer { position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; overflow: hidden; pointer-events: none; z-index: -1; }
+.ny-layer__in { position: relative; max-width: var(--wrap); height: 100%; margin: 0 auto; padding: 0 var(--gut); }
+.ny-sprig { position: absolute; height: auto; pointer-events: none; color: var(--ny-pine-2); opacity: .075; }
+.ny-sprig--prices { right: -36px; top: 26px; width: 380px; transform: rotate(14deg); }
+.ny-sprig--faq { right: -84px; bottom: -18px; width: 340px; transform: rotate(-24deg); opacity: .07; }
+.ny-sprig--final-l { left: -76px; top: 26px; width: 330px; transform: rotate(-24deg); }
+.ny-sprig--final-r { right: -70px; bottom: -36px; width: 340px; transform: rotate(202deg); opacity: .07; }
+.ny-cluster { position: absolute; z-index: 1; right: 4px; top: -6px; width: 186px; height: auto; pointer-events: none; }
+
+/* бусина-игрушка вместо точки в шапке */
+.s-bar__brand i { position: relative; background: radial-gradient(circle at 35% 30%, #e58a6c 0%, var(--c-accent) 52%, #973a27 100%); box-shadow: inset 0 -1px 2px rgba(0,0,0,.22), 0 1px 1px rgba(0,0,0,.12); }
+.s-bar__brand i::before { content: ""; position: absolute; left: 50%; top: -0.24em; width: .34em; height: .22em; transform: translateX(-50%); border-radius: 1px 1px .05em .05em; background: linear-gradient(180deg, #ecd394, var(--ny-gold)); }
+
+@keyframes ny-sway { from { transform: rotate(-.5deg); } to { transform: rotate(.5deg); } }
+@keyframes ny-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .68; } }
+@keyframes ny-swing { from { transform: rotate(-1.7deg); } to { transform: rotate(1.7deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .ny-garland { transform-origin: 50% 0; animation: ny-sway 11s ease-in-out infinite alternate; }
+  .ny-b { animation: ny-pulse 4.2s ease-in-out infinite; }
+  .ny-pend, .ny-edge__ball, .ny-cluster__ball { animation: ny-swing 8.5s ease-in-out infinite alternate; }
+}
+
+@media (max-width: 1100px) {
+  .ny-edge { display: none; }
+  .ny-cluster { width: 156px; }
+}
+@media (max-width: 960px) {
+  .ny-sprig--prices { right: -110px; top: 16px; width: 280px; opacity: .06; }
+  .ny-sprig--faq { right: -120px; width: 280px; opacity: .055; }
+  .ny-sprig--final-r { display: none; }
+  .ny-sprig--final-l { left: -120px; width: 280px; opacity: .06; }
+  .ny-cluster { width: 124px; top: 0; right: -6px; }
+}
+@media (min-width: 1441px) {
+  .ny-garland { width: 1440px; left: calc(50% - 720px); }
+  .ny-edge--l { left: calc(50% - 720px); }
+  .ny-edge--r { right: calc(50% - 720px); }
+}
+@media (max-width: 760px) {
+  .s-hero { padding-top: clamp(78px, 21vw, 94px); }
+  .ny-hero { height: 114px; }
+  .ny-garland--d { display: none; }
+  .ny-garland--m { display: block; width: min(100vw, 430px); left: 50%; margin-left: calc(min(100vw, 430px) / -2); }
+  .ny-bg__w--1, .ny-bg__w--3, .ny-bg__w--5, .ny-bg__w--6 { display: none; }
+  .ny-bg__w--2 { width: 300px; top: 12vh; left: -150px; opacity: .05; }
+  .ny-bg__w--4 { width: 280px; bottom: 4vh; left: auto; right: -140px; transform: rotate(150deg); opacity: .05; }
+  .ny-cluster { display: none; }
+  .ny-sprig--faq { display: none; }
+  .ny-sprig--prices { right: -100px; top: 8px; width: 240px; opacity: .055; }
+  .ny-sprig--final-l { left: -100px; top: 10px; width: 250px; opacity: .06; }
+}
